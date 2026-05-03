@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NPS Savings Calculator - Wealth Optimizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>NPS Savings Calculator</h1>
+            <p>Optimize your tax & wealth under the New Tax Regime (FY 2025-26/2026-27)</p>
+        </header>
+
+        <main class="main-content">
+            <!-- User Input Form -->
+            <section class="input-section glass-panel">
+                <h2>Income Details</h2>
+                <form id="calculator-form">
+                    <div class="form-group">
+                        <label for="basic-salary">Annual Basic Salary (₹)</label>
+                        <input type="number" id="basic-salary" name="basicSalary" value="1000000" min="0" step="1000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="allowances">Allowances (₹)</label>
+                        <input type="number" id="allowances" name="allowances" value="500000" min="0" step="1000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="employee-epf">Annual Employee EPF (₹)</label>
+                        <input type="number" id="employee-epf" name="employeeEpf" value="120000" min="0" step="1000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="employee-ewf">Annual Employee EWF (₹)</label>
+                        <input type="number" id="employee-ewf" name="employeeEwf" value="0" min="0" step="1000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="employer-nps">Employer NPS Contribution (14% of Basic)</label>
+                        <div class="input-with-action">
+                            <input type="number" id="employer-nps" name="employerNps" value="140000" min="0" step="1000" required>
+                            <button type="button" id="btn-calc-nps" class="secondary-btn" title="Auto-calculate 14%">Auto (14%)</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="state-select">Select State (for Prof. Tax)</label>
+                        <select id="state-select" name="state" required>
+                            <option value="Karnataka">Karnataka</option>
+                            <option value="Maharashtra">Maharashtra</option>
+                            <option value="Kerala">Kerala</option>
+                            <option value="Tamil Nadu">Tamil Nadu</option>
+                            <option value="Telangana">Telangana</option>
+                            <option value="Andhra Pradesh">Andhra Pradesh</option>
+                            <option value="West Bengal">West Bengal</option>
+                            <option value="Gujarat">Gujarat</option>
+                            <option value="Madhya Pradesh">Madhya Pradesh</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Comparison Cards -->
+            <section class="comparison-section">
+                <!-- Card A: Standard -->
+                <div class="card card-a glass-panel">
+                    <div class="card-header">
+                        <h3>Standard Scenario</h3>
+                        <span class="badge">No NPS Benefit</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="data-row">
+                            <span>Calculated Annual Tax</span>
+                            <strong id="a-tax">₹0</strong>
+                        </div>
+                        <div class="data-row">
+                            <span>Total Annual EPF</span>
+                            <strong id="a-epf">₹0</strong>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="data-row highlight">
+                            <span>Monthly In-Hand Salary</span>
+                            <strong id="a-monthly-in-hand">₹0</strong>
+                        </div>
+                        <div class="data-row highlight-primary">
+                            <span>Effective Monthly Salary</span>
+                            <strong id="a-effective-monthly">₹0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card B: Optimized -->
+                <div class="card card-b glass-panel">
+                    <div class="card-header">
+                        <h3>Optimized Scenario</h3>
+                        <span class="badge success">With Employer NPS</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="data-row">
+                            <span>Calculated Annual Tax</span>
+                            <strong id="b-tax">₹0</strong>
+                        </div>
+                        <div class="data-row">
+                            <span>Total Annual Savings (EPF + NPS)</span>
+                            <strong id="b-savings">₹0</strong>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="data-row highlight">
+                            <span>Monthly In-Hand Salary</span>
+                            <strong id="b-monthly-in-hand">₹0</strong>
+                        </div>
+                        <div class="data-row highlight-success">
+                            <span>Effective Monthly Salary</span>
+                            <strong id="b-effective-monthly">₹0</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer / Savings Summary Section -->
+        <footer class="summary-footer glass-panel success-box">
+            <div class="summary-content">
+                <h2>Net Wealth Gain</h2>
+                <div class="wealth-gain" id="wealth-gain-amount">₹0</div>
+                <p id="summary-message">
+                    By using the Employer NPS route, your total annual wealth (Salary + Retirement Savings) increases by <strong>₹0</strong> due to tax optimization.
+                </p>
+            </div>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
